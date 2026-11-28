@@ -1,0 +1,9 @@
+node_modules
+.output
+.git
+.env
+*.local
+npm-debug.log*
+
+# Exclude backend folder from frontend Docker build context
+backend/node_modules

@@ -1,0 +1,120 @@
+services:
+  # ─── Database ────────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: qc_dashboard
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    # Host-only publish (not exposed to the internet). 3307 on host → 3306 in container,
+    # because port 3306 on the VPS is already taken by another MySQL.
+    ports:
+      - "127.0.0.1:3307:3306"
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # ─── phpMyAdmin ───────────────────────────────────────────────────────────────
+  # Public on :8080 for browser access; plan IP allowlist on firewall/nginx later.
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    networks:
+      - internal
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Backend (Express API) ────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - instruction_uploads:/app/uploads/instructions
+      - best_conversation_uploads:/app/uploads/best-conversations
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      INSTRUCTIONS_UPLOAD_DIR: /app/uploads/instructions
+      BEST_CONVERSATIONS_UPLOAD_DIR: /app/uploads/best-conversations
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: qc_dashboard
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGIN: ${PUBLIC_APP_URL}
+      COOKIE_SECURE: "true"
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL}
+      COOKIE_NAME: qc_session
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-8}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      DANA_TICKET_BASE: ${DANA_TICKET_BASE:-}
+      GAPIFY_CONVERSATIONS_BASE: ${GAPIFY_CONVERSATIONS_BASE:-}
+      AGENT_API_KEY: ${AGENT_API_KEY:-}
+      AGENT_EVALUATOR_ID: ${AGENT_EVALUATOR_ID:-}
+    networks:
+      - internal
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ─── Frontend (TanStack Start SSR) ───────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      API_UPSTREAM: http://backend:4000
+    networks:
+      - internal
+    depends_on:
+      - backend
+
+  # ─── Nginx (reverse proxy) ───────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - internal
+    depends_on:
+      - frontend
+      - backend
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  instruction_uploads:
+  best_conversation_uploads:

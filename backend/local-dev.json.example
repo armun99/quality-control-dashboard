@@ -1,0 +1,75 @@
+{
+  "_comment": "Copy to local-dev.json (gitignored). Only used on your machine when LOCAL_DEV_ACCOUNTS=true in .env.local",
+  "accounts": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "email": "manager@local.test",
+      "password": "local123",
+      "full_name": "Local Manager",
+      "role": "manager"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "email": "qc@local.test",
+      "password": "local123",
+      "full_name": "Local QC Expert",
+      "role": "qc_expert"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "email": "agent@local.test",
+      "password": "local123",
+      "full_name": "علی محمدی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "email": "agent2@local.test",
+      "password": "local123",
+      "full_name": "سارا احمدی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "email": "agent3@local.test",
+      "password": "local123",
+      "full_name": "رضا کریمی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "email": "agent4@local.test",
+      "password": "local123",
+      "full_name": "مریم حسینی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "email": "agent5@local.test",
+      "password": "local123",
+      "full_name": "امیر نوری",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "email": "agent6@local.test",
+      "password": "local123",
+      "full_name": "فاطمه موسوی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "email": "agent7@local.test",
+      "password": "local123",
+      "full_name": "حسین رضایی",
+      "role": "support_agent"
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000a",
+      "email": "agent8@local.test",
+      "password": "local123",
+      "full_name": "زهرا صادقی",
+      "role": "support_agent"
+    }
+  ]
+}

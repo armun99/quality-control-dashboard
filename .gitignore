@@ -1,0 +1,66 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Environment (secrets)
+.env
+.env.*
+!.env.example
+!.env.local.example
+backend/local-dev.json
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Profile photos (deploy via scp/rsync to server, not via git)
+public/avatars/*
+!public/avatars/.gitkeep
+
+public/instructions/*
+!public/instructions/.gitkeep
+
+# Agent scratch / local DB dumps (never commit)
+.superpowers/
+qc_dashboard*.sql
+*.sql.gz
+*.dump
+
+# Operational / private data — do not publish
+datakeys.xlsx
+*.xlsx
+!docs/**/*.xlsx
+
+# Local tooling / generated
+.lovable/
+.output/
+.tanstack/
+
+# Supabase CLI cache
+supabase/.temp/
+

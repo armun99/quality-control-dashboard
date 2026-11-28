@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تراز · لوگوی نهایی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bp-green: #3de091;
+        --ink: #1a1c1b;
+        --bg: #0e100e;
+        --bg-2: #161816;
+        --bg-3: #1e211f;
+        --paper: #f5f5f2;
+        --line: rgba(255, 255, 255, 0.06);
+        --text: #ececea;
+        --muted: #898c89;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        font-family: "Vazirmatn", sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 80px 36px 120px;
+        overflow-x: hidden;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 5% 0%, rgba(61, 224, 145, 0.1), transparent 50%),
+          radial-gradient(circle at 95% 95%, rgba(61, 224, 145, 0.05), transparent 55%);
+        z-index: 0;
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Header */
+      .header {
+        margin-bottom: 70px;
+        padding-bottom: 36px;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 40px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 26px;
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .brand-row .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--bp-green);
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: clamp(64px, 9vw, 120px);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.85;
+        margin-bottom: 22px;
+      }
+      h1 .accent {
+        color: var(--bp-green);
+      }
+      .subtitle {
+        font-size: 17px;
+        line-height: 1.85;
+        color: var(--muted);
+        max-width: 560px;
+      }
+      .meta {
+        text-align: left;
+        direction: ltr;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.14em;
+        line-height: 2.1;
+      }
+      .meta span {
+        color: var(--bp-green);
+      }
+
+      /* Section */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 60px 0 32px;
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .section-title::before {
+        content: "";
+        width: 40px;
+        height: 1px;
+        background: var(--bp-green);
+      }
+
+      /* Hero stage */
+      .hero {
+        background: var(--paper);
+        border-radius: 24px;
+        padding: 100px 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        border: 1px solid var(--line);
+      }
+      .hero img {
+        width: 100%;
+        max-width: 720px;
+        height: auto;
+        display: block;
+      }
+
+      /* Two-up dark variant */
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-bottom: 22px;
+      }
+      .stage {
+        background: var(--paper);
+        border-radius: 20px;
+        padding: 60px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 240px;
+        border: 1px solid var(--line);
+      }
+      .stage.dark {
+        background: var(--ink);
+      }
+      .stage img {
+        width: 100%;
+        max-width: 460px;
+        height: auto;
+      }
+
+      .stage-label {
+        padding: 16px 22px;
+        background: var(--bg-2);
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+      }
+      .stage-label .name {
+        font-weight: 600;
+      }
+      .stage-label .hex {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      /* Icon row */
+      .icon-row {
+        display: grid;
+        grid-template-columns: 1fr 200px 200px 200px;
+        gap: 22px;
+        align-items: stretch;
+      }
+      .icon-stage {
+        background: var(--paper);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        aspect-ratio: 1;
+      }
+      .icon-stage.dark {
+        background: var(--ink);
+      }
+      .icon-stage img {
+        width: 60%;
+        height: 60%;
+        object-fit: contain;
+      }
+      .icon-stage.small img {
+        width: 50%;
+        height: 50%;
+      }
+      .icon-stage.xs img {
+        width: 35%;
+        height: 35%;
+      }
+      .icon-stage .note {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .icon-meta {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .icon-meta h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .icon-meta p {
+        font-size: 13.5px;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      .icon-meta strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Files panel */
+      .files {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 32px 36px;
+        margin-top: 24px;
+      }
+      .files-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: var(--bp-green);
+        text-transform: uppercase;
+      }
+      .files-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .files-list li {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 18px;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        direction: ltr;
+      }
+      .files-list li:last-child {
+        border-bottom: 0;
+      }
+      .file-name {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .file-desc {
+        font-family: "Vazirmatn", sans-serif;
+        direction: rtl;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .file-tag {
+        padding: 3px 10px;
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--bp-green);
+        background: rgba(61, 224, 145, 0.1);
+        border: 1px solid rgba(61, 224, 145, 0.28);
+        border-radius: 100px;
+        font-family: "JetBrains Mono", monospace;
+        letter-spacing: 0.1em;
+      }
+
+      /* Palette */
+      .palette {
+        padding: 32px 36px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        margin-top: 22px;
+      }
+      .palette-title {
+        font-family: "JetBrains Mono", monospace;
+        direction: ltr;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.22em;
+        margin-bottom: 22px;
+        text-transform: uppercase;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+      }
+      .swatch {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .swatch-color {
+        height: 80px;
+      }
+      .swatch-info {
+        padding: 12px 14px;
+        background: var(--bg-3);
+      }
+      .swatch-name {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .swatch-hex {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        direction: ltr;
+      }
+
+      @media (max-width: 720px) {
+        body {
+          padding: 50px 16px 80px;
+        }
+        .header {
+          grid-template-columns: 1fr;
+        }
+        .meta {
+          text-align: right;
+        }
+        .hero {
+          padding: 50px 24px;
+        }
+        .row {
+          grid-template-columns: 1fr;
+        }
+        .icon-row {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          padding: 40px 20px;
+          min-height: 180px;
+        }
+        .palette,
+        .files {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <div class="brand-row">
+            <span class="dot"></span>
+            <span>BitPin · Internal Brand · Final Mark</span>
+          </div>
+          <h1>تراز<span class="accent">.</span></h1>
+          <p class="subtitle">
+            طراحی نهایی بر اساس کانسپت اولیه: کلمهٔ تراز در کنار نشانِ هدف، و خط‌کشِ دقت در پایین —
+            همگام با هویت بصری بیت‌پین.
+          </p>
+        </div>
+        <div class="meta">
+          <div>VERSION &nbsp;·&nbsp; <span>FINAL</span></div>
+          <div>FORMAT &nbsp;·&nbsp; <span>SVG · PNG</span></div>
+          <div>FONT &nbsp;·&nbsp; <span>VAZIRMATN 900</span></div>
+          <div>COLORS &nbsp;·&nbsp; <span>GREEN / INK</span></div>
+        </div>
+      </header>
+
+      <div class="section-title">Primary Logo</div>
+      <div class="hero">
+        <img src="taraz-logo.png" alt="Taraz primary logo" />
+      </div>
+
+      <div class="section-title">Light + Dark Variants</div>
+      <div class="row">
+        <div>
+          <div class="stage"><img src="taraz-logo.png" alt="Taraz on light" /></div>
+          <div class="stage-label">
+            <span class="name">روی پس‌زمینهٔ روشن</span><span class="hex">#F5F5F2</span>
+          </div>
+        </div>
+        <div>
+          <div class="stage dark"><img src="taraz-logo-dark.png" alt="Taraz on dark" /></div>
+          <div class="stage-label">
+            <span class="name">روی پس‌زمینهٔ تیره</span><span class="hex">#1A1C1B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Icon · App / Favicon</div>
+      <div class="icon-row">
+        <div class="icon-meta">
+          <h3>نشانِ مستقل</h3>
+          <p>
+            فقط <strong>نشانِ هدف</strong> برای استفاده در فاوآیکن، آیکن اپ، آواتار سرویس و
+            مکان‌هایی که فضای محدودی دارند. خوانا تا اندازهٔ ۱۶ پیکسل.
+          </p>
+        </div>
+        <div class="icon-stage"><img src="taraz-icon.png" alt="Taraz icon large" /></div>
+        <div class="icon-stage small dark">
+          <img src="taraz-icon.png" alt="Taraz icon medium" />
+        </div>
+        <div class="icon-stage xs"><img src="taraz-icon.png" alt="Taraz icon small" /></div>
+      </div>
+
+      <div class="section-title">Files Delivered</div>
+      <div class="files">
+        <div class="files-head">▸ Output bundle</div>
+        <ul class="files-list">
+          <li>
+            <span class="file-name">taraz-logo.svg</span>
+            <span class="file-desc">لوگوی اصلی روی پس‌زمینهٔ روشن</span>
+            <span class="file-tag">SVG</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-logo.png</span>
+            <span class="file-desc">لوگوی اصلی، PNG با عرض ۲۴۰۰ پیکسل</span>
+            <span class="file-tag">PNG · 2400px</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-logo-transparent.png</span>
+            <span class="file-desc">لوگوی اصلی با پس‌زمینهٔ شفاف</span>
+            <span class="file-tag">PNG · α</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-logo-dark.svg</span>
+            <span class="file-desc">نسخهٔ تیره — متن سفید برای پس‌زمینهٔ مشکی</span>
+            <span class="file-tag">SVG</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-logo-dark.png</span>
+            <span class="file-desc">نسخهٔ تیره PNG</span>
+            <span class="file-tag">PNG · 2400px</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-icon.svg</span>
+            <span class="file-desc">فقط نشانِ هدف، مربعی، شفاف</span>
+            <span class="file-tag">SVG · α</span>
+          </li>
+          <li>
+            <span class="file-name">taraz-icon.png</span>
+            <span class="file-desc">آیکن مربعی ۱۰۲۴×۱۰۲۴ شفاف</span>
+            <span class="file-tag">PNG · 1024 · α</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section-title">Palette</div>
+      <div class="palette">
+        <div class="palette-title">Aligned with BitPin Core</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background: #3de091"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">سبز بیت‌پین</div>
+              <div class="swatch-hex">#3DE091</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #1a1c1b"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">مشکی متن</div>
+              <div class="swatch-hex">#1A1C1B</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div
+              class="swatch-color"
+              style="background: #f5f5f2; border: 1px solid rgba(0, 0, 0, 0.08)"
+            ></div>
+            <div class="swatch-info">
+              <div class="swatch-name">سفید مات</div>
+              <div class="swatch-hex">#F5F5F2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
